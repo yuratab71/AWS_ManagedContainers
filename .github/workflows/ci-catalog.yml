@@ -5,8 +5,8 @@ on:
     branches:
     - main
     - dev
-    paths:
-    - 'src/catalog/**'
+    # paths:
+    # - 'src/catalog/**'
   pull_request:
     branches:
     - main
