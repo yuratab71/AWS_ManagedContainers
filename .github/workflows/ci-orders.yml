@@ -29,6 +29,15 @@ jobs:
         distribution: corretto
         java-version: 17
 
+    - name: Debug Docker environment
+      run: |
+        echo "Docker setting start"
+        env | grep DOCKER || true
+        docker version
+        docker context ls
+        docker info
+        echo "Docker setting end"
+
     - name: Run CI script
       env:
         MAVEN_OPTS: "-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn"
