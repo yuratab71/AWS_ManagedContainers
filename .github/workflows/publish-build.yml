@@ -1,11 +1,14 @@
 name: Publish Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Tag'
-        required: true
+  push:
+    branches:
+      - dev # temporary for testing
+  #workflow_dispatch:
+  #  inputs:
+  #    tag:
+  #      description: 'Tag'
+  #      required: true
     
 permissions:
   id-token: write
