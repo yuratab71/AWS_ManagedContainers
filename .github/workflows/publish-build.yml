@@ -46,7 +46,7 @@ jobs:
     - name: Build Images
       run: |
         # Build first to ensure all images create successfully
-        scripts/build-image.sh -r '${env.ECR_REPOSITORY}' -t ${env.TAG} --multi-arch --actions-cache
+        scripts/build-image.sh -r '${env.ECR_REPOSITORY}' -t '${env.TAG}' --multi-arch --actions-cache
 
     - name: Get AWS credentials
       uses: aws-actions/configure-aws-credentials@v1
@@ -65,5 +65,5 @@ jobs:
 
     - name: Push Images
       run: |
-        scripts/build-image.sh -r '${ env. ECR_REPOSITORY }'  -t ${env.TAG} --multi-arch --actions-cache -p
+        scripts/build-image.sh -r '${ env. ECR_REPOSITORY }'  -t '${env.TAG}' --multi-arch --actions-cache -p
 
