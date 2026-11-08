@@ -12,6 +12,11 @@ permissions:
   contents: write
   pull-requests: write
 
+env:
+  AWS_REGION: eu-north-1
+  ECR_REPOSITORY: "805770710316.dkr.ecr.us-east-1.amazonaws.com/retail-store-ecr"
+  TAG: "${{ github.event.inputs.tag }}"
+
 jobs:
    images:
     name: Build Images
@@ -35,8 +40,6 @@ jobs:
       id: buildx
       uses: docker/setup-buildx-action@v2
     - name: Build Images
-      env:
-        TAG: "${{ github.event.inputs.tag }}"
       run: |
         # Build first to ensure all images create successfully
         scripts/build-image.sh -r 'public.ecr.aws/aws-containers' -t $TAG --multi-arch --actions-cache
@@ -44,19 +47,19 @@ jobs:
     - name: Get AWS credentials
       uses: aws-actions/configure-aws-credentials@v1
       with:
-        role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
         aws-region: ${{ secrets.AWS_REGION }}
-        role-session-name: GithubActionsSession
         
-    - name: Login to Amazon ECR Public
-      id: login-ecr-public
-      uses: aws-actions/amazon-ecr-login@v1
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
       with:
-        registry-type: public
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws_secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+
+    - name: Setup ECR
+      uses: aws-actions/amazon-ecr-login@v2
 
     - name: Push Images
-      env:
-        TAG: "${{ github.event.inputs.tag }}"
       run: |
-        # Push all images
-        scripts/build-image.sh -r 'public.ecr.aws/aws-containers' -t $TAG --multi-arch --actions-cache -p
+        scripts/build-image.sh -r '${ env. ECR_REPOSITORY }'  -t $TAG --multi-arch --actions-cache -p
+
