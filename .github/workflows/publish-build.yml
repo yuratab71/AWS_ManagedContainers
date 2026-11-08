@@ -23,9 +23,8 @@ env:
   TAG: "${{ github.event.inputs.tag }}"
 
 jobs:
-   images:
+   build:
     name: Build Images
-    needs: tag
     runs-on: ubuntu-latest
 
     steps:
