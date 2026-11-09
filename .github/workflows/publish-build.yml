@@ -11,7 +11,7 @@ on:
   #    tag:
   #      description: 'Tag'
   #      required: true
-    
+
 permissions:
   id-token: write
   contents: write
@@ -46,13 +46,13 @@ jobs:
     - name: Build Images
       run: |
         # Build first to ensure all images create successfully
-        scripts/build-image.sh -r '${env.ECR_REPOSITORY}' -t '${env.TAG}' --multi-arch --actions-cache
+        scripts/build-image.sh -r $ECR_REPOSITORY -t $TAG --multi-arch --actions-cache
 
     - name: Get AWS credentials
       uses: aws-actions/configure-aws-credentials@v1
       with:
         aws-region: ${{ secrets.AWS_REGION }}
-        
+
     - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
@@ -65,5 +65,4 @@ jobs:
 
     - name: Push Images
       run: |
-        scripts/build-image.sh -r '${ env. ECR_REPOSITORY }'  -t '${env.TAG}' --multi-arch --actions-cache -p
-
+        scripts/build-image.sh -r $ECR_REPOSITORY -t $TAG --multi-arch --actions-cache -p
