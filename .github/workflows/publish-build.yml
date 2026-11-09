@@ -19,7 +19,7 @@ permissions:
 
 env:
   AWS_REGION: eu-north-1
-  ECR_REPOSITORY: "805770710316.dkr.ecr.us-east-1.amazonaws.com/retail-store-ecr"
+  ECR_REPOSITORY: "amazonaws.com/retail-store"
   TAG: "${{ github.event.inputs.tag }}"
 
 jobs:
