@@ -3,10 +3,9 @@ name: Cart CI
 on:
   push:
     branches:
-    - main
     - dev
-    #paths:
-    # - 'src/cart/**'
+    paths:
+     - 'src/cart/**'
   pull_request:
     branches:
     - main

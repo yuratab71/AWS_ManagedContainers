@@ -3,14 +3,14 @@ name: Publish Release
 on:
   push:
     branches:
-      - dev # temporary for testing
+      - main 
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
-  #workflow_dispatch:
-  #  inputs:
-  #    tag:
-  #      description: 'Tag'
-  #      required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag'
+        required: true
 
 permissions:
   id-token: write
