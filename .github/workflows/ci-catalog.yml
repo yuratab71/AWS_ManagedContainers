@@ -3,10 +3,9 @@ name: Catalog CI
 on:
   push:
     branches:
-    - main
     - dev
-    # paths:
-    # - 'src/catalog/**'
+    paths:
+    - 'src/catalog/**'
   pull_request:
     branches:
     - main

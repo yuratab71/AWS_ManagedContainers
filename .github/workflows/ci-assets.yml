@@ -3,10 +3,9 @@ name: Assets CI
 on:
   push:
     branches:
-    - main
     - dev
-    #paths:
-    #- 'src/assets/**'
+    paths:
+    - 'src/assets/**'
   pull_request:
     branches:
     - main

@@ -3,10 +3,9 @@ name: Checkout CI
 on:
   push:
     branches:
-    - main
     - dev
-    # paths:
-    # - 'src/checkout/**'
+    paths:
+    - 'src/checkout/**'
   pull_request:
     branches:
     - main
